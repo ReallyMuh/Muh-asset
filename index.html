@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muh's Assets</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand">
+        <div class="logo">M</div>
+        <div>
+          <h1>Muh's Assets</h1>
+          <p>Pre-built Roblox games, ready to test and buy</p>
+        </div>
+      </div>
+      <a class="admin-link" href="#admin">Admin Panel</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="pill">Secure Roblox Marketplace</span>
+        <h2>Preview demo links, sell full files, and deliver safely after verified payment.</h2>
+        <p>
+          Buyers can test the demo on Roblox, view stats, pay with real money, and receive the full file
+          only after your payment provider confirms the purchase.
+        </p>
+        <div class="hero-actions">
+          <a href="#listings" class="btn primary">Browse Games</a>
+          <a href="#how-it-works" class="btn secondary">How It Works</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Before you launch</h3>
+        <ul>
+          <li>Put your payment link or Stripe code into <code>script.js</code></li>
+          <li>Put your Roblox demo links into <code>config.js</code></li>
+          <li>Put your admin password into <code>config.js</code></li>
+          <li>Read <code>README.txt</code> for the exact places to edit</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="listings">
+      <div class="section-head">
+        <div>
+          <h3>Game Listings</h3>
+          <p>Users click the demo button to test the Roblox experience before buying.</p>
+        </div>
+        <input id="searchInput" type="text" placeholder="Search games..." />
+      </div>
+
+      <div id="gameGrid" class="grid"></div>
+    </section>
+
+    <section id="how-it-works" class="info-grid">
+      <div class="info-card">
+        <h3>How buyers use it</h3>
+        <ol>
+          <li>Open a game listing</li>
+          <li>Click the demo link to test on Roblox</li>
+          <li>Come back and click buy</li>
+          <li>Pay through your payment provider</li>
+          <li>Receive the file by email after verified payment</li>
+        </ol>
+      </div>
+
+      <div class="info-card">
+        <h3>Anti-fraud basics</h3>
+        <ul>
+          <li>Never trust the browser alone for payment success</li>
+          <li>Only send files after payment is actually verified</li>
+          <li>Use expiring download links if possible</li>
+          <li>Log delivery events and payment IDs</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="admin" class="admin-panel">
+      <div class="section-head">
+        <div>
+          <h3>Admin Panel</h3>
+          <p>This starter uses a simple browser-only admin area for local editing and testing.</p>
+        </div>
+      </div>
+
+      <div class="admin-login card" id="adminLoginCard">
+        <h4>Admin Login</h4>
+        <p>Enter the password from <code>config.js</code> to unlock admin actions.</p>
+        <div class="form-row">
+          <input id="adminPassword" type="password" placeholder="Enter admin password" />
+          <button class="btn primary" id="adminLoginBtn">Unlock</button>
+        </div>
+        <p class="small-note">This is a simple starter. For a real live site, use server-side auth.</p>
+      </div>
+
+      <div class="admin-tools hidden" id="adminTools">
+        <div class="card">
+          <h4>Add / Edit Listing</h4>
+          <div class="form-grid">
+            <input id="gameTitle" placeholder="Game title" />
+            <input id="gamePrice" placeholder="Price (example: 49)" type="number" />
+            <input id="gameGenre" placeholder="Genre" />
+            <input id="gameDemoUrl" placeholder="Roblox demo URL" />
+            <input id="gameImage" placeholder="Image URL" />
+            <input id="gameCopiesAvailable" placeholder="Copies available" type="number" />
+            <input id="gameCopiesSold" placeholder="Copies sold" type="number" />
+            <input id="gameRating" placeholder="Rating (example: 4.8)" type="number" step="0.1" />
+            <input id="gameLastUpdate" placeholder="Last update (YYYY-MM-DD)" />
+            <input id="gameFileLink" placeholder="Full file / download link" />
+          </div>
+          <textarea id="gameDescription" placeholder="Short description"></textarea>
+          <div class="form-row">
+            <button class="btn primary" id="saveGameBtn">Save Listing</button>
+            <button class="btn danger" id="clearFormBtn">Clear Form</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>Delivery & Payment Notes</h4>
+          <p>
+            This static starter cannot verify payments or send real emails by itself.
+            It is prepared so you can clearly see where your details go.
+          </p>
+          <ul>
+            <li>Payment details go in <code>script.js</code></li>
+            <li>Storefront listing data goes in <code>config.js</code></li>
+            <li>Your file links go in each listing's <code>fileLink</code></li>
+            <li>Your contact / sender address goes in <code>config.js</code></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4>Current Listings</h4>
+          <div id="adminListingTable"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>© <span id="year"></span> Muh's Assets</p>
+      <p class="small-note">Keep your personal email addresses, API keys, and payment secrets private.</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
